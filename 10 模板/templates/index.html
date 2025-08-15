@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Hello, {{ name|upper }}!</h1>
+    <p>Your favorite books are:</p>
+    <ul>
+        {% for book in books %}
+        <li>{{ book|title }}</li>
+        {% endfor %}
+    </ul>
+    <p>姓名：{{ user.name }}</p>
+    <p>年龄：{{ user.age }}</p>
+
+    <p>影视区</p>
+    {% if age >= 18 %}
+    <ul>
+        <li>成人影片</li>
+        <li>成人游戏</li>
+    </ul>
+    {% else %}
+    <ul>
+        <li>儿童影片</li>
+        <li>儿童游戏</li>
+    </ul>
+    {% endif %}
+</body>
+
+</html>

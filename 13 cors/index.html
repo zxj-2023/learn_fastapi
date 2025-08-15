@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>CORS Demo</title>
+  </head>
+  <body>
+    <button onclick="callApi()">点我跨域请求</button>
+    <pre id="result">等待结果…</pre>
+
+    <script>
+      async function callApi() {
+        const res = await fetch("http://localhost:8000/hello?name=CORS");
+        const data = await res.json();
+        document.getElementById("result").textContent = JSON.stringify(data, null, 2);
+      }
+    </script>
+  </body>
+</html>
